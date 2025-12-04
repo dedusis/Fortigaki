@@ -3,13 +3,16 @@ package backend.src.user;
 public class Model {
     private int id;
     private String name;
+    private String email;
+    private String password;
 
     public Model() {
     }
 
-    public Model(int id, String name) {
+    public Model(int id, String name, String email) {
         this.id = id;
         this.name = name;
+        this.email = email;
     }
 
     public int getId() {
@@ -20,7 +23,7 @@ public class Model {
         this.id = id;
     }
 
-    public String gateName() {
+    public String getName() {
         return name;
     }
 
@@ -28,7 +31,19 @@ public class Model {
         this.name = name;
     }
 
-    public String getName() {
-        return name;
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

@@ -18,11 +18,7 @@ public class Controller {
 
         try {
             String query = exchange.getRequestURI().getQuery(); // id=1
-            int id = 0;
-
-            if (query != null && query.contains("id=")) {
-                id = Integer.parseInt(query.split("id=")[1]);
-            }
+            int id = Integer.parseInt(query.split("id=")[1]);
 
             Model user = userService.getUserById(id);
 
@@ -34,6 +30,7 @@ public class Controller {
             String xml = "<user>" +
                     "<id>" + user.getId() + "</id>" +
                     "<name>" + escapeXml(user.getName()) + "</name>" +
+                    "<email>" + escapeXml(user.getEmail()) + "</email>" +
                     "</user>";
 
             sendXml(exchange, 200, xml);
@@ -50,14 +47,17 @@ public class Controller {
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
-
             Document doc = builder.parse(exchange.getRequestBody());
             doc.getDocumentElement().normalize();
 
             String name = doc.getElementsByTagName("name").item(0).getTextContent();
+            String email = doc.getElementsByTagName("email").item(0).getTextContent();
+            String password = doc.getElementsByTagName("password").item(0).getTextContent();
 
             Model user = new Model();
             user.setName(name);
+            user.setEmail(email);
+            user.setPassword(password);
 
             if (userService.createUser(user)) {
                 sendXml(exchange, 201, "<status>created</status>");
