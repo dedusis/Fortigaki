@@ -4,17 +4,20 @@ import com.sun.net.httpserver.HttpExchange;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
 public class Controller {
+    private static final Logger logger = Logger.getLogger(Controller.class.getName());
 
     private static final Service userService = new Service();
 
     // GET /user?id=1
     public static void getUser(HttpExchange exchange) throws IOException {
+        logger.info("GET /user request received");
 
         try {
             String query = exchange.getRequestURI().getQuery(); // id=1
@@ -24,6 +27,7 @@ public class Controller {
 
             if (user == null) {
                 sendXml(exchange, 404, "<error>User not found</error>");
+                logger.warning("User not found: id=" + id);
                 return;
             }
 
@@ -43,6 +47,7 @@ public class Controller {
 
     // POST /user
     public static void createUser(HttpExchange exchange) throws IOException {
+        logger.info("POST /user request received");
 
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
@@ -64,6 +69,8 @@ public class Controller {
             } else {
                 sendXml(exchange, 500, "<error>DB error</error>");
             }
+
+            logger.info("Parsed name: " + name);
 
         } catch (Exception e) {
             e.printStackTrace();
